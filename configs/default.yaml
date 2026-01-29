@@ -1,0 +1,76 @@
+# FCC Experiments - Default Configuration
+
+# Dataset settings
+dataset: "cifar100"
+data_dir: "./data"
+num_clients: 50
+dirichlet_alpha: 0.3
+client_size_gini: 0.2
+calibration_split: 0.1
+test_split: 0.2
+
+# Model settings
+model:
+  backbone: "resnet50"  # Options: resnet50, vitb16
+  pretrained: false
+  num_classes: 100  # Auto-set based on dataset
+
+# Federated learning settings
+federated:
+  rounds: 250
+  participation_rate: 0.5
+  local_epochs: 1
+  batch_size: 128
+  eval_interval: 10
+
+# Optimizer settings
+optimizer:
+  name: "sgd"
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  nesterov: true
+
+# Learning rate scheduler
+scheduler:
+  name: "cosine"
+  warmup_epochs: 5
+  min_lr: 0.0001
+
+# Calibration settings
+calibration:
+  target_coverage: 0.90
+  num_quantiles: 11
+  quantile_grid: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 0.99]
+  blend_lambda: 0.6
+  trim_kappa: 0.05
+  cushion_beta: 0.03
+  weight_rho: 0.75
+  ece_bins: 15
+
+# Privacy settings (Local Differential Privacy)
+privacy:
+  enable_ldp: false
+  epsilon: 2.0
+  sensitivity_type: "quantile"  # Δ = 1/n_c
+
+# Experiment settings
+experiment:
+  seeds: [42, 123, 456, 789, 101]
+  num_seeds: 5
+  save_dir: "./results"
+  checkpoint_interval: 50
+  log_interval: 10
+
+# Hardware settings
+hardware:
+  num_workers: 4
+  pin_memory: true
+  device: "auto"  # auto, cuda, cpu
+
+# Logging settings
+logging:
+  use_tensorboard: true
+  use_wandb: false
+  wandb_project: "fcc-experiments"
+  log_level: "INFO"
